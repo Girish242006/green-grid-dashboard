@@ -1,0 +1,2080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Green Grid AI - Sustainable Energy Management</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #0d8d6c;
+            --secondary: #0a6c54;
+            --accent: #1abc9c;
+            --light: #e8f5f1;
+            --dark: #053a2d;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --info: #3498db;
+            --error: #e74c3c;
+            --chat-bg: #ffffff;
+            --chat-user: #d5f4e6;
+            --chat-bot: #e8f8f1;
+            --bg-gradient: linear-gradient(135deg, #0d8d6c 0%, #053a2d 100%);
+        }
+
+        body {
+            background: var(--light);
+            color: #2c3e50;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        /* Full Screen Login */
+        .login-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: var(--bg-gradient);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 2000;
+            transition: all 0.5s ease;
+        }
+
+        .login-overlay.hidden {
+            opacity: 0;
+            visibility: hidden;
+        }
+
+        .login-container {
+            background: white;
+            padding: 3.5rem;
+            border-radius: 24px;
+            box-shadow: 0 25px 75px rgba(0, 0, 0, 0.3);
+            width: 100%;
+            max-width: 450px;
+            text-align: center;
+            animation: slideUp 0.6s ease;
+            border: 2px solid var(--accent);
+        }
+
+        .login-logo {
+            font-size: 3.5rem;
+            color: var(--primary);
+            margin-bottom: 1.5rem;
+            animation: pulse 2s infinite;
+        }
+
+        .login-title {
+            font-size: 2.5rem;
+            color: var(--dark);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .login-subtitle {
+            color: #34495e;
+            margin-bottom: 2.5rem;
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.8rem;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-label {
+            display: block;
+            margin-bottom: 0.8rem;
+            color: var(--dark);
+            font-weight: 600;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .form-label i {
+            color: var(--primary);
+        }
+
+        .form-input {
+            width: 100%;
+            padding: 1.2rem;
+            border: 3px solid #ecf0f1;
+            border-radius: 15px;
+            font-size: 1.1rem;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 4px rgba(13, 141, 108, 0.15);
+            background: white;
+        }
+
+        .login-btn {
+            background: var(--bg-gradient);
+            color: white;
+            border: none;
+            padding: 1.2rem;
+            border-radius: 15px;
+            font-size: 1.2rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-top: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            letter-spacing: 1px;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(13, 141, 108, 0.4);
+        }
+
+        .login-footer {
+            margin-top: 2.5rem;
+            color: #7f8c8d;
+            font-size: 0.95rem;
+            padding-top: 1.5rem;
+            border-top: 2px solid #ecf0f1;
+        }
+
+        .demo-credentials {
+            background: #e8f6f3;
+            padding: 1.2rem;
+            border-radius: 12px;
+            margin-top: 1.5rem;
+            font-size: 0.95rem;
+            text-align: left;
+            border-left: 4px solid var(--accent);
+        }
+
+        .demo-credentials strong {
+            color: var(--primary);
+            display: block;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Navigation */
+        .navbar {
+            background: var(--bg-gradient);
+            color: white;
+            padding: 1rem 2.5rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 6px 20px rgba(13, 141, 108, 0.25);
+            position: relative;
+            z-index: 100;
+            display: none;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-shadow: 0 2px 4px rgba(0,0,0,0.2);
+        }
+
+        .logo::before {
+            content: "🌿";
+            font-size: 2.2rem;
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .user-avatar {
+            width: 45px;
+            height: 45px;
+            background: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary);
+            font-weight: bold;
+            font-size: 1.2rem;
+            box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+        }
+
+        .logout-btn {
+            background: rgba(255, 255, 255, 0.25);
+            color: white;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            padding: 0.6rem 1.2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logout-btn:hover {
+            background: rgba(255, 255, 255, 0.35);
+            border-color: white;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 1.8rem;
+        }
+
+        .nav-links a {
+            color: white;
+            text-decoration: none;
+            padding: 0.7rem 1.3rem;
+            border-radius: 10px;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-links a:hover {
+            background-color: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+        }
+
+        .nav-links a.active {
+            background-color: rgba(255,255,255,0.3);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+
+        .nav-links a i {
+            font-size: 1.1rem;
+        }
+
+        /* AI Chatbot Button */
+        .chatbot-btn {
+            background: white;
+            color: var(--primary);
+            border: none;
+            padding: 0.9rem 1.8rem;
+            border-radius: 30px;
+            font-weight: bold;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            transition: all 0.3s;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.15);
+            font-weight: 700;
+        }
+
+        .chatbot-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        .chatbot-btn i {
+            font-size: 1.3rem;
+        }
+
+        /* Main Container */
+        .container {
+            display: flex;
+            min-height: calc(100vh - 70px);
+            display: none;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 300px;
+            background-color: white;
+            padding: 2.5rem 1.5rem;
+            box-shadow: 4px 0 15px rgba(0,0,0,0.08);
+            border-right: 4px solid var(--light);
+            overflow-y: auto;
+            background: linear-gradient(180deg, white 0%, #f8f9fa 100%);
+        }
+
+        .sidebar h3 {
+            color: var(--dark);
+            margin-bottom: 2rem;
+            padding-left: 1rem;
+            border-left: 5px solid var(--primary);
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            margin-bottom: 3rem;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 0.8rem;
+        }
+
+        .sidebar-menu a {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 1rem 1.2rem;
+            color: var(--dark);
+            text-decoration: none;
+            border-radius: 12px;
+            transition: all 0.3s;
+            font-weight: 600;
+            border: 2px solid transparent;
+        }
+
+        .sidebar-menu a:hover {
+            background-color: #e8f6f3;
+            color: var(--primary);
+            border-color: var(--accent);
+            transform: translateX(5px);
+        }
+
+        .sidebar-menu a.active {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            box-shadow: 0 6px 15px rgba(13, 141, 108, 0.25);
+            border-color: var(--primary);
+        }
+
+        .sidebar-menu a i {
+            font-size: 1.3rem;
+            width: 28px;
+            text-align: center;
+        }
+
+        /* AI Insights Panel */
+        .ai-insights {
+            background: linear-gradient(135deg, #e8f6f3, #d1f2eb);
+            border-radius: 15px;
+            padding: 1.8rem;
+            margin-top: 2.5rem;
+            border: 3px solid var(--accent);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .ai-insights h4 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.3rem;
+            font-weight: 700;
+        }
+
+        .ai-insights h4 i {
+            color: var(--primary);
+            font-size: 1.5rem;
+        }
+
+        .ai-tip {
+            background: white;
+            padding: 1.2rem;
+            border-radius: 10px;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            border-left: 5px solid var(--primary);
+            box-shadow: 0 4px 8px rgba(0,0,0,0.04);
+            transition: transform 0.3s;
+        }
+
+        .ai-tip:hover {
+            transform: translateY(-3px);
+        }
+
+        .ai-tip:last-child {
+            margin-bottom: 0;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2.5rem;
+            overflow-y: auto;
+            background: #f8f9fa;
+        }
+
+        .page {
+            display: none;
+            background-color: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+            animation: fadeIn 0.5s ease;
+            min-height: 600px;
+            border: 2px solid #ecf0f1;
+        }
+
+        .page.active {
+            display: block;
+        }
+
+        .page h2 {
+            color: var(--dark);
+            margin-bottom: 2rem;
+            padding-bottom: 1rem;
+            border-bottom: 4px solid var(--light);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            font-size: 2rem;
+            font-weight: 700;
+        }
+
+        .page h2 i {
+            color: var(--primary);
+            font-size: 2.2rem;
+        }
+
+        /* Dashboard */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #e8f6f3, #d1f2eb);
+            padding: 2rem;
+            border-radius: 15px;
+            border-left: 6px solid var(--primary);
+            transition: all 0.3s;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.06);
+        }
+
+        .stat-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+        }
+
+        .stat-card h3 {
+            font-size: 1rem;
+            color: #2c3e50;
+            margin-bottom: 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-weight: 600;
+        }
+
+        .stat-card .value {
+            font-size: 2.8rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin: 1rem 0;
+        }
+
+        .stat-trend {
+            font-size: 0.9rem;
+            padding: 0.4rem 0.8rem;
+            border-radius: 20px;
+            font-weight: bold;
+        }
+
+        .trend-up {
+            background-color: rgba(39, 174, 96, 0.2);
+            color: var(--success);
+        }
+
+        .trend-down {
+            background-color: rgba(243, 156, 18, 0.2);
+            color: var(--warning);
+        }
+
+        /* Live Sensor Grid */
+        .sensor-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2rem;
+            margin-top: 2.5rem;
+        }
+
+        .sensor-card {
+            background: white;
+            border-radius: 15px;
+            padding: 1.8rem;
+            border: 3px solid #ecf0f1;
+            transition: all 0.3s;
+            position: relative;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .sensor-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 15px 35px rgba(13, 141, 108, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .sensor-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .sensor-icon {
+            width: 60px;
+            height: 60px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            box-shadow: 0 6px 15px rgba(13, 141, 108, 0.3);
+        }
+
+        .sensor-value {
+            font-size: 2.4rem;
+            font-weight: bold;
+            color: var(--dark);
+            margin: 1rem 0;
+            font-weight: 800;
+        }
+
+        .sensor-progress {
+            height: 10px;
+            background: #ecf0f1;
+            border-radius: 5px;
+            overflow: hidden;
+            margin: 1.5rem 0;
+        }
+
+        .sensor-progress-bar {
+            height: 100%;
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            border-radius: 5px;
+            transition: width 1s ease;
+        }
+
+        .sensor-status {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-size: 1rem;
+            margin-top: 1rem;
+            font-weight: 600;
+        }
+
+        .status-dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+        }
+
+        .status-good { background-color: var(--success); }
+        .status-warning { background-color: var(--warning); }
+        .status-critical { background-color: var(--error); }
+
+        /* Grid Control with Toggle Buttons */
+        .grid-control-section {
+            margin-top: 2.5rem;
+        }
+
+        .grid-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1.8rem;
+            margin-top: 1.5rem;
+        }
+
+        .grid-control-item {
+            background: white;
+            padding: 1.8rem;
+            border-radius: 15px;
+            border: 3px solid #ecf0f1;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            box-shadow: 0 6px 15px rgba(0,0,0,0.05);
+        }
+
+        .grid-control-item:hover {
+            border-color: var(--accent);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.08);
+        }
+
+        .grid-control-info {
+            display: flex;
+            align-items: center;
+            gap: 1.2rem;
+        }
+
+        .grid-control-icon {
+            width: 55px;
+            height: 55px;
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: white;
+        }
+
+        .toggle-switch {
+            position: relative;
+            width: 70px;
+            height: 35px;
+        }
+
+        .toggle-switch input {
+            opacity: 0;
+            width: 0;
+            height: 0;
+        }
+
+        .toggle-slider {
+            position: absolute;
+            cursor: pointer;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background-color: #ccc;
+            transition: .4s;
+            border-radius: 34px;
+        }
+
+        .toggle-slider:before {
+            position: absolute;
+            content: "";
+            height: 27px;
+            width: 27px;
+            left: 4px;
+            bottom: 4px;
+            background-color: white;
+            transition: .4s;
+            border-radius: 50%;
+        }
+
+        input:checked + .toggle-slider {
+            background: linear-gradient(to right, var(--success), #2ecc71);
+        }
+
+        input:checked + .toggle-slider:before {
+            transform: translateX(35px);
+        }
+
+        .toggle-label {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            font-weight: 600;
+            color: var(--dark);
+        }
+
+        /* Working AI Chatbot */
+        .chat-container {
+            display: flex;
+            flex-direction: column;
+            height: 500px;
+            border: 3px solid #ecf0f1;
+            border-radius: 15px;
+            overflow: hidden;
+            margin-top: 2rem;
+            background: white;
+        }
+
+        .chat-header {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            color: white;
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .chat-messages {
+            flex: 1;
+            padding: 1.5rem;
+            overflow-y: auto;
+            background: #f8f9fa;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            animation: fadeIn 0.3s ease;
+        }
+
+        .message.user {
+            justify-content: flex-end;
+        }
+
+        .message-content {
+            max-width: 70%;
+            padding: 1rem 1.5rem;
+            border-radius: 18px;
+            position: relative;
+            word-wrap: break-word;
+        }
+
+        .message.bot .message-content {
+            background: var(--chat-bot);
+            border-bottom-left-radius: 4px;
+            color: var(--dark);
+            border: 2px solid #d5f4e6;
+        }
+
+        .message.user .message-content {
+            background: linear-gradient(135deg, var(--primary), var(--secondary));
+            border-bottom-right-radius: 4px;
+            color: white;
+        }
+
+        .message-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.3rem;
+            flex-shrink: 0;
+        }
+
+        .message.bot .message-avatar {
+            background: var(--primary);
+            color: white;
+        }
+
+        .message.user .message-avatar {
+            background: var(--secondary);
+            color: white;
+        }
+
+        .chat-input-container {
+            padding: 1.2rem;
+            background: white;
+            border-top: 3px solid #ecf0f1;
+            display: flex;
+            gap: 12px;
+            align-items: center;
+        }
+
+        .chat-input {
+            flex: 1;
+            padding: 1rem 1.2rem;
+            border: 3px solid #ecf0f1;
+            border-radius: 12px;
+            font-size: 1rem;
+            transition: all 0.3s;
+            background: #f8f9fa;
+        }
+
+        .chat-input:focus {
+            outline: none;
+            border-color: var(--primary);
+            box-shadow: 0 0 0 3px rgba(13, 141, 108, 0.1);
+            background: white;
+        }
+
+        .send-btn {
+            background: linear-gradient(to right, var(--primary), var(--secondary));
+            color: white;
+            border: none;
+            padding: 1rem 1.8rem;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: all 0.3s;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            white-space: nowrap;
+        }
+
+        .send-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 15px rgba(13, 141, 108, 0.25);
+        }
+
+        /* Quick Action Buttons */
+        .quick-actions {
+            display: flex;
+            gap: 1.2rem;
+            flex-wrap: wrap;
+            margin-top: 2rem;
+        }
+
+        .action-btn {
+            background: white;
+            border: 3px solid #ecf0f1;
+            padding: 1rem 2rem;
+            border-radius: 12px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s;
+            font-weight: 600;
+            color: var(--dark);
+            font-size: 1rem;
+        }
+
+        .action-btn:hover {
+            border-color: var(--primary);
+            background: #e8f6f3;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.08);
+        }
+
+        .action-btn i {
+            color: var(--primary);
+            font-size: 1.3rem;
+        }
+
+        /* Analytics Page */
+        .analytics-container {
+            margin-top: 2rem;
+        }
+
+        .analytics-charts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .chart-card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            border: 3px solid #ecf0f1;
+            box-shadow: 0 8px 20px rgba(0,0,0,0.05);
+        }
+
+        .chart-card h3 {
+            color: var(--dark);
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.3rem;
+        }
+
+        .chart-placeholder {
+            height: 250px;
+            background: linear-gradient(135deg, #f8f9fa, #ecf0f1);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #7f8c8d;
+            font-weight: 600;
+        }
+
+        /* Animations */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(40px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+
+        /* Notification */
+        .notification {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            background: white;
+            padding: 1.5rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.2);
+            border-left: 6px solid var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            z-index: 1000;
+            animation: slideUp 0.3s ease;
+            max-width: 350px;
+        }
+
+        .notification.hidden {
+            display: none;
+        }
+
+        .notification i {
+            color: var(--primary);
+            font-size: 1.8rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1200px) {
+            .container {
+                flex-direction: column;
+            }
+            
+            .sidebar {
+                width: 100%;
+                padding: 1.5rem;
+            }
+            
+            .nav-links {
+                display: none;
+            }
+            
+            .page {
+                padding: 2rem;
+            }
+            
+            .sensor-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .navbar {
+                padding: 1rem;
+                flex-wrap: wrap;
+            }
+            
+            .logo {
+                font-size: 1.5rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .chatbot-btn span {
+                display: none;
+            }
+            
+            .login-container {
+                padding: 2rem;
+                margin: 1rem;
+            }
+            
+            .chat-container {
+                height: 400px;
+            }
+            
+            .message-content {
+                max-width: 85%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="login-overlay" id="login-overlay">
+        <div class="login-container">
+            <div class="login-logo">
+                <i class="fas fa-leaf"></i>
+            </div>
+            <h1 class="login-title">GREEN GRID AI</h1>
+            <p class="login-subtitle">Intelligent Sustainable Energy Management System</p>
+            
+            <form class="login-form" id="login-form">
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-envelope"></i> Email Address
+                    </label>
+                    <input type="email" class="form-input" id="login-email" placeholder="admin@greengrid.ai" required>
+                </div>
+                
+                <div class="form-group">
+                    <label class="form-label">
+                        <i class="fas fa-lock"></i> Password
+                    </label>
+                    <input type="password" class="form-input" id="login-password" placeholder="••••••••" required>
+                </div>
+                
+                <button type="submit" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> ACCESS DASHBOARD
+                </button>
+                
+                <div class="demo-credentials">
+                    <strong><i class="fas fa-key"></i> DEMO CREDENTIALS</strong>
+                    <div>Email: admin@greengrid.ai</div>
+                    <div>Password: green2024</div>
+                </div>
+            </form>
+            
+            <div class="login-footer">
+                <p><i class="fas fa-shield-alt"></i> Secure AI-Powered Authentication</p>
+            </div>
+        </div>
+    </div>
+
+    <nav class="navbar" id="navbar">
+        <div class="logo">GREEN GRID AI</div>
+        <div class="nav-links">
+            <a href="#" class="nav-link" data-page="dashboard">
+                <i class="fas fa-tachometer-alt"></i> Dashboard
+            </a>
+            <a href="#" class="nav-link" data-page="analytics">
+                <i class="fas fa-chart-line"></i> Analytics
+            </a>
+            <a href="#" class="nav-link" data-page="readings">
+                <i class="fas fa-microchip"></i> Sensors
+            </a>
+            <a href="#" class="nav-link" data-page="grid">
+                <i class="fas fa-sliders-h"></i> Grid Control
+            </a>
+            <a href="#" class="nav-link" data-page="chatbot">
+                <i class="fas fa-robot"></i> AI Assistant
+            </a>
+            <a href="#" class="nav-link" data-page="profile">
+                <i class="fas fa-user"></i> Profile
+            </a>
+        </div>
+        
+        <div class="user-info">
+            <div class="user-avatar" id="user-avatar">AI</div>
+            <div>
+                <div id="user-name" style="font-weight: 600;">Loading...</div>
+                <small id="user-role" style="opacity: 0.9;">Administrator</small>
+            </div>
+            <button class="chatbot-btn" id="quick-chat-btn">
+                <i class="fas fa-robot"></i>
+                <span>ASK AI</span>
+            </button>
+            <button class="logout-btn" id="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> Logout
+            </button>
+        </div>
+    </nav>
+
+    <div class="container" id="main-container">
+        <aside class="sidebar">
+            <h3>NAVIGATION</h3>
+            <ul class="sidebar-menu">
+                <li><a href="#" class="dashboard-link active" data-page="dashboard">
+                    <i class="fas fa-tachometer-alt"></i> Dashboard
+                </a></li>
+                <li><a href="#" class="analytics-link" data-page="analytics">
+                    <i class="fas fa-chart-line"></i> Analytics
+                </a></li>
+                <li><a href="#" class="readings-link" data-page="readings">
+                    <i class="fas fa-microchip"></i> Sensor Readings
+                </a></li>
+                <li><a href="#" class="grid-link" data-page="grid">
+                    <i class="fas fa-sliders-h"></i> Grid Control
+                </a></li>
+                <li><a href="#" class="ai-link" data-page="chatbot">
+                    <i class="fas fa-robot"></i> AI Assistant
+                </a></li>
+                <li><a href="#" class="profile-link" data-page="profile">
+                    <i class="fas fa-user"></i> Profile
+                </a></li>
+            </ul>
+
+            <div class="ai-insights">
+                <h4><i class="fas fa-brain"></i> AI INSIGHTS</h4>
+                <div class="ai-tip" id="ai-tip-1">
+                    <strong>Optimization Tip:</strong> Adjust solar panel angles for 15% increased output.
+                </div>
+                <div class="ai-tip" id="ai-tip-2">
+                    <strong>Energy Saving:</strong> Shift loads to off-peak hours to save $120/month.
+                </div>
+                <div class="ai-tip" id="ai-tip-3">
+                    <strong>Maintenance:</strong> Wind turbine inspection recommended next week.
+                </div>
+            </div>
+        </aside>
+
+        <main class="main-content">
+            <section id="dashboard-page" class="page active">
+                <h2><i class="fas fa-tachometer-alt"></i> DASHBOARD OVERVIEW</h2>
+                
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <h3>AI-Optimized Energy <span class="stat-trend trend-up">+15.2%</span></h3>
+                        <div class="value">2.85 MW</div>
+                        <div class="sensor-progress">
+                            <div class="sensor-progress-bar" style="width: 85%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>CO2 Reduction <span class="stat-trend trend-up">+18.3%</span></h3>
+                        <div class="value">1,548 kg</div>
+                        <div class="sensor-progress">
+                            <div class="sensor-progress-bar" style="width: 78%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>System Efficiency <span class="stat-trend trend-up">+12.5%</span></h3>
+                        <div class="value">96.2%</div>
+                        <div class="sensor-progress">
+                            <div class="sensor-progress-bar" style="width: 96%"></div>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <h3>Cost Savings <span class="stat-trend trend-up">+$320</span></h3>
+                        <div class="value">$1,250</div>
+                        <div class="sensor-progress">
+                            <div class="sensor-progress-bar" style="width: 65%"></div>
+                        </div>
+                    </div>
+                </div>
+
+                <h3 style="margin-top: 2.5rem;"><i class="fas fa-microchip"></i> KEY SENSOR READINGS</h3>
+                <div class="sensor-grid" id="sensor-grid">
+                    </div>
+
+                <div class="quick-actions">
+                    <button class="action-btn" onclick="runAIAnalysis()">
+                        <i class="fas fa-brain"></i> Run AI Analysis
+                    </button>
+                    <button class="action-btn" onclick="generateReport()">
+                        <i class="fas fa-file-alt"></i> Generate Report
+                    </button>
+                    <button class="action-btn" onclick="toggleEcoMode()">
+                        <i class="fas fa-leaf"></i> Toggle Eco Mode
+                    </button>
+                    <button class="action-btn" onclick="refreshData()">
+                        <i class="fas fa-sync"></i> Refresh Data
+                    </button>
+                </div>
+            </section>
+
+            <section id="analytics-page" class="page">
+                <h2><i class="fas fa-chart-line"></i> ADVANCED ANALYTICS</h2>
+                <p>Comprehensive energy data analysis and visualization</p>
+                
+                <div class="analytics-container">
+                    <div class="quick-actions" style="margin-bottom: 2rem;">
+                        <button class="time-filter active" onclick="setTimeFilter('day')">
+                            <i class="fas fa-clock"></i> 24 Hours
+                        </button>
+                        <button class="time-filter" onclick="setTimeFilter('week')">
+                            <i class="fas fa-calendar-week"></i> 7 Days
+                        </button>
+                        <button class="time-filter" onclick="setTimeFilter('month')">
+                            <i class="fas fa-calendar-alt"></i> 30 Days
+                        </button>
+                        <button class="time-filter" onclick="setTimeFilter('quarter')">
+                            <i class="fas fa-chart-bar"></i> 90 Days
+                        </button>
+                    </div>
+
+                    <div class="analytics-charts">
+                        <div class="chart-card">
+                            <h3><i class="fas fa-sun"></i> Solar Energy Production</h3>
+                            <div class="chart-placeholder">
+                                <div style="text-align: center;">
+                                    <i class="fas fa-chart-line" style="font-size: 3rem; color: var(--primary); margin-bottom: 1rem;"></i>
+                                    <p>Daily Average: 2.1 MW</p>
+                                    <p>Peak Today: 2.8 MW</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3><i class="fas fa-wind"></i> Wind Power Generation</h3>
+                            <div class="chart-placeholder">
+                                <div style="text-align: center;">
+                                    <i class="fas fa-chart-area" style="font-size: 3rem; color: var(--info); margin-bottom: 1rem;"></i>
+                                    <p>Average Output: 0.82 MW</p>
+                                    <p>Capacity: 1.5 MW</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3><i class="fas fa-bolt"></i> Energy Consumption</h3>
+                            <div class="chart-placeholder">
+                                <div style="text-align: center;">
+                                    <i class="fas fa-chart-pie" style="font-size: 3rem; color: var(--warning); margin-bottom: 1rem;"></i>
+                                    <p>Current Load: 1.45 MW</p>
+                                    <p>Peak Today: 1.8 MW</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-card">
+                            <h3><i class="fas fa-tree"></i> Carbon Savings</h3>
+                            <div class="chart-placeholder">
+                                <div style="text-align: center;">
+                                    <i class="fas fa-chart-bar" style="font-size: 3rem; color: var(--success); margin-bottom: 1rem;"></i>
+                                    <p>Today: 420 kg</p>
+                                    <p>Monthly Total: 15,240 kg</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="quick-actions" style="margin-top: 2.5rem;">
+                        <button class="action-btn" onclick="exportAnalytics()">
+                            <i class="fas fa-download"></i> Export Analytics
+                        </button>
+                        <button class="action-btn" onclick="runPredictiveAnalysis()">
+                            <i class="fas fa-crystal-ball"></i> Predictive Analysis
+                        </button>
+                        <button class="action-btn" onclick="comparePeriods()">
+                            <i class="fas fa-balance-scale"></i> Compare Periods
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="readings-page" class="page">
+                <h2><i class="fas fa-microchip"></i> SENSOR READINGS</h2>
+                <p>Real-time monitoring of 20 environmental and energy sensors</p>
+                
+                <div class="sensor-grid" id="full-sensor-grid">
+                    </div>
+                
+                <div class="quick-actions" style="margin-top: 2rem;">
+                    <button class="action-btn" onclick="refreshReadings()">
+                        <i class="fas fa-sync"></i> Refresh Readings
+                    </button>
+                    <button class="action-btn" onclick="exportSensorData()">
+                        <i class="fas fa-download"></i> Export Data
+                    </button>
+                    <button class="action-btn" onclick="setSensorAlerts()">
+                        <i class="fas fa-bell"></i> Set Alerts
+                    </button>
+                </div>
+            </section>
+
+            <section id="grid-page" class="page">
+                <h2><i class="fas fa-sliders-h"></i> GRID CONTROL PANEL</h2>
+                <p>Manual control of energy systems with toggle switches</p>
+                
+                <div class="grid-control-section">
+                    <div class="grid-controls" id="grid-controls">
+                        </div>
+                    
+                    <div class="quick-actions" style="margin-top: 2.5rem;">
+                        <button class="action-btn" onclick="activateAllSystems()">
+                            <i class="fas fa-power-off"></i> Activate All
+                        </button>
+                        <button class="action-btn" onclick="deactivateAllSystems()">
+                            <i class="fas fa-power-off"></i> Deactivate All
+                        </button>
+                        <button class="action-btn" onclick="optimizeGrid()">
+                            <i class="fas fa-magic"></i> AI Optimize
+                        </button>
+                        <button class="action-btn" onclick="saveGridConfig()">
+                            <i class="fas fa-save"></i> Save Configuration
+                        </button>
+                    </div>
+                </div>
+            </section>
+
+            <section id="chatbot-page" class="page">
+                <h2><i class="fas fa-robot"></i> AI ENERGY ASSISTANT</h2>
+                <p>Ask questions about energy optimization and system management</p>
+                
+                <div class="chat-container" id="chatbot-container">
+                    <div class="chat-header">
+                        <i class="fas fa-robot"></i>
+                        <div>
+                            <h3 style="margin: 0; color: white;">EcoBot AI Assistant</h3>
+                            <small style="opacity: 0.9;">Powered by Green Grid Intelligence</small>
+                        </div>
+                        <div style="margin-left: auto; display: flex; gap: 10px;">
+                            <button class="send-btn" onclick="clearChat()" style="padding: 0.5rem 1rem; font-size: 0.9rem; background: rgba(255,255,255,0.2);">
+                                Clear Chat
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <div class="chat-messages" id="chat-messages">
+                        </div>
+                    
+                    <div class="chat-input-container">
+                        <input type="text" class="chat-input" id="chat-input" placeholder="Ask me about energy optimization, solar panels, or grid management...">
+                        <button class="send-btn" onclick="sendMessage()">
+                            <i class="fas fa-paper-plane"></i> Send
+                        </button>
+                    </div>
+                </div>
+
+                <div class="quick-actions" style="margin-top: 1.5rem;">
+                    <button class="action-btn" onclick="askQuickQuestion('How can I optimize my solar panel output?')">
+                        <i class="fas fa-sun"></i> Solar Tips
+                    </button>
+                    <button class="action-btn" onclick="askQuickQuestion('What are energy saving tips for today?')">
+                        <i class="fas fa-lightbulb"></i> Energy Saving
+                    </button>
+                    <button class="action-btn" onclick="askQuickQuestion('How can I reduce my carbon footprint?')">
+                        <i class="fas fa-tree"></i> Carbon Tips
+                    </button>
+                    <button class="action-btn" onclick="askQuickQuestion('What is the best time to charge batteries?')">
+                        <i class="fas fa-battery-full"></i> Battery Tips
+                    </button>
+                </div>
+            </section>
+
+            <section id="profile-page" class="page">
+                <h2><i class="fas fa-user"></i> USER PROFILE</h2>
+                <p>Account settings and preferences</p>
+                
+                <div id="profile-content" style="margin-top: 2rem;">
+                    </div>
+            </section>
+        </main>
+    </div>
+
+    <div class="notification hidden" id="notification">
+        <i class="fas fa-info-circle"></i>
+        <div>
+            <strong id="notification-title">Notification</strong>
+            <p id="notification-message">Message content here</p>
+        </div>
+        <button onclick="hideNotification()" style="margin-left: auto; background: none; border: none; color: #7f8c8d; cursor: pointer;">
+            <i class="fas fa-times"></i>
+        </button>
+    </div>
+
+    <script>
+        // ==================== DATA ====================
+        const demoUsers = [
+            { email: 'admin@greengrid.ai', password: 'green2024', name: 'AI Administrator', role: 'Admin', avatar: 'AI' },
+            { email: 'user@greengrid.ai', password: 'user1234', name: 'Energy Manager', role: 'Manager', avatar: 'EM' }
+        ];
+
+        const sensors = [
+            { id: "SOLAR-001", parameter: "Solar Output", value: 2.85, unit: "MW", min: 0, max: 3.5, status: "good", icon: "fa-sun" },
+            { id: "WIND-002", parameter: "Wind Output", value: 1.42, unit: "MW", min: 0, max: 2.0, status: "good", icon: "fa-wind" },
+            { id: "BATT-003", parameter: "Battery Charge", value: 84.2, unit: "%", min: 0, max: 100, status: "good", icon: "fa-battery-full" },
+            { id: "GRID-004", parameter: "Grid Load", value: 1.45, unit: "MW", min: 0, max: 2.0, status: "warning", icon: "fa-bolt" },
+            { id: "CO2-005", parameter: "CO2 Savings", value: 1548, unit: "kg", min: 0, max: 2000, status: "good", icon: "fa-tree" },
+            { id: "TEMP-006", parameter: "Temperature", value: 22.5, unit: "°C", min: 10, max: 40, status: "normal", icon: "fa-thermometer-half" },
+            { id: "HUM-007", parameter: "Humidity", value: 45.2, unit: "% RH", min: 20, max: 80, status: "normal", icon: "fa-tint" },
+            { id: "PRES-008", parameter: "Pressure", value: 1013, unit: "hPa", min: 980, max: 1050, status: "normal", icon: "fa-compress-alt" },
+            { id: "WIND-S-009", parameter: "Wind Speed", value: 12.5, unit: "m/s", min: 0, max: 25, status: "good", icon: "fa-wind" },
+            { id: "SOLAR-R-010", parameter: "Solar Radiation", value: 850, unit: "W/m²", min: 0, max: 1200, status: "good", icon: "fa-sun" },
+            { id: "RAIN-011", parameter: "Rainfall", value: 0.0, unit: "mm", min: 0, max: 50, status: "normal", icon: "fa-cloud-rain" },
+            { id: "AIR-012", parameter: "Air Quality", value: 45, unit: "AQI", min: 0, max: 500, status: "good", icon: "fa-wind" },
+            { id: "SOIL-013", parameter: "Soil Moisture", value: 32.8, unit: "%", min: 0, max: 100, status: "warning", icon: "fa-seedling" },
+            { id: "WATER-014", parameter: "Water Usage", value: 2450, unit: "L", min: 0, max: 5000, status: "normal", icon: "fa-tint" },
+            { id: "VOLT-015", parameter: "Voltage", value: 230.4, unit: "V", min: 210, max: 250, status: "normal", icon: "fa-bolt" },
+            { id: "CURR-016", parameter: "Current", value: 15.8, unit: "A", min: 0, max: 30, status: "normal", icon: "fa-bolt" },
+            { id: "FREQ-017", parameter: "Frequency", value: 50.02, unit: "Hz", min: 49.8, max: 50.2, status: "normal", icon: "fa-wave-square" },
+            { id: "POWER-018", parameter: "Power Factor", value: 0.98, unit: "", min: 0.8, max: 1.0, status: "good", icon: "fa-chart-line" },
+            { id: "EFF-019", parameter: "Efficiency", value: 96.2, unit: "%", min: 0, max: 100, status: "good", icon: "fa-chart-line" },
+            { id: "COST-020", parameter: "Energy Cost", value: 0.125, unit: "$/kWh", min: 0, max: 0.3, status: "good", icon: "fa-dollar-sign" }
+        ];
+
+        const gridSystems = [
+            { id: "system-1", name: "Solar Farm", icon: "fa-sun", active: true },
+            { id: "system-2", name: "Wind Turbines", icon: "fa-wind", active: true },
+            { id: "system-3", name: "Battery Storage", icon: "fa-battery-full", active: true },
+            { id: "system-4", name: "Grid Export", icon: "fa-bolt", active: true },
+            { id: "system-5", name: "Smart Lighting", icon: "fa-lightbulb", active: false },
+            { id: "system-6", name: "Water System", icon: "fa-tint", active: false },
+            { id: "system-7", name: "EV Charging", icon: "fa-charging-station", active: true },
+            { id: "system-8", name: "HVAC System", icon: "fa-temperature-low", active: true },
+            { id: "system-9", name: "Backup Generator", icon: "fa-shield-alt", active: false },
+            { id: "system-10", name: "Water Recycling", icon: "fa-recycle", active: true }
+        ];
+
+        // AI Knowledge Base
+        const aiKnowledge = {
+            greetings: ["hello", "hi", "hey", "greetings"],
+            solarTips: [
+                "Clean your solar panels monthly for optimal efficiency.",
+                "Adjust panel angles seasonally: higher in winter, lower in summer.",
+                "Consider adding micro-inverters for better performance with shading.",
+                "Monitor panel temperature - cooler panels work more efficiently."
+            ],
+            energySaving: [
+                "Use smart thermostats to save 10-15% on heating/cooling.",
+                "Switch to LED bulbs - they use 75% less energy.",
+                "Unplug electronics when not in use to avoid phantom load.",
+                "Wash clothes in cold water to save 90% of heating energy."
+            ],
+            carbonReduction: [
+                "Plant trees around your property to absorb CO2.",
+                "Use public transport or carpool to reduce emissions.",
+                "Switch to renewable energy sources where possible.",
+                "Reduce meat consumption - plant-based meals have lower carbon footprint."
+            ],
+            batteryTips: [
+                "Charge batteries during off-peak hours for lowest cost.",
+                "Keep batteries between 20-80% charge for longest lifespan.",
+                "Avoid deep discharges to prolong battery life.",
+                "Store batteries in cool, dry places for optimal performance."
+            ]
+        };
+
+        let currentUser = null;
+        let currentTimeFilter = 'day';
+
+        // ==================== INITIALIZATION ====================
+        document.addEventListener('DOMContentLoaded', function() {
+            initializeLogin();
+            initializeNavigation();
+            initializeChatbot();
+            loadDashboard();
+            loadGridControls();
+        });
+
+        // ==================== LOGIN SYSTEM ====================
+        function initializeLogin() {
+            const loginForm = document.getElementById('login-form');
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                const email = document.getElementById('login-email').value;
+                const password = document.getElementById('login-password').value;
+                
+                const user = demoUsers.find(u => u.email === email && u.password === password);
+                
+                if (user) {
+                    currentUser = user;
+                    showNotification("Login Successful", `Welcome back, ${user.name}!`, "success");
+                    setTimeout(() => {
+                        document.getElementById('login-overlay').classList.add('hidden');
+                        document.getElementById('navbar').style.display = 'flex';
+                        document.getElementById('main-container').style.display = 'flex';
+                        document.getElementById('user-name').textContent = user.name;
+                        document.getElementById('user-role').textContent = user.role;
+                        document.getElementById('user-avatar').textContent = user.avatar;
+                        loadDashboard();
+                    }, 1000);
+                } else {
+                    showNotification("Login Failed", "Invalid credentials. Use: admin@greengrid.ai / green2024", "error");
+                }
+            });
+        }
+
+        // ==================== NAVIGATION ====================
+        function initializeNavigation() {
+            document.querySelectorAll('.nav-link, .sidebar-menu a').forEach(link => {
+                link.addEventListener('click', function(e) {
+                    e.preventDefault();
+                    if (!currentUser) return;
+                    
+                    const pageId = this.getAttribute('data-page');
+                    navigateTo(pageId);
+                    
+                    document.querySelectorAll('.nav-link, .sidebar-menu a').forEach(item => {
+                        item.classList.remove('active');
+                    });
+                    this.classList.add('active');
+                });
+            });
+
+            document.getElementById('logout-btn').addEventListener('click', function() {
+                currentUser = null;
+                document.getElementById('navbar').style.display = 'none';
+                document.getElementById('main-container').style.display = 'none';
+                document.getElementById('login-overlay').classList.remove('hidden');
+                showNotification("Logged Out", "You have been successfully logged out.", "info");
+            });
+
+            document.getElementById('quick-chat-btn').addEventListener('click', function() {
+                if (!currentUser) return;
+                navigateTo('chatbot');
+                document.getElementById('chat-input').focus();
+            });
+        }
+
+        function navigateTo(pageId) {
+            if (!currentUser) return;
+            
+            document.querySelectorAll('.page').forEach(page => {
+                page.classList.remove('active');
+            });
+            
+            const pageElement = document.getElementById(pageId + '-page');
+            if (pageElement) {
+                pageElement.classList.add('active');
+                
+                switch(pageId) {
+                    case 'dashboard':
+                        loadDashboard();
+                        break;
+                    case 'analytics':
+                        loadAnalytics();
+                        break;
+                    case 'readings':
+                        loadAllSensors();
+                        break;
+                    case 'grid':
+                        loadGridControls();
+                        break;
+                    case 'chatbot':
+                        initializeChatbotUI();
+                        break;
+                    case 'profile':
+                        loadProfile();
+                        break;
+                }
+            }
+        }
+
+        // ==================== DASHBOARD ====================
+        function loadDashboard() {
+            const sensorGrid = document.getElementById('sensor-grid');
+            if (!sensorGrid) return;
+            
+            // Show top 6 sensors on dashboard
+            const topSensors = sensors.slice(0, 6);
+            
+            sensorGrid.innerHTML = '';
+            
+            topSensors.forEach(sensor => {
+                const percentage = ((sensor.value - sensor.min) / (sensor.max - sensor.min)) * 100;
+                const progressWidth = Math.min(100, Math.max(0, percentage));
+                
+                sensorGrid.innerHTML += `
+                    <div class="sensor-card">
+                        <div class="sensor-header">
+                            <div class="sensor-icon">
+                                <i class="fas ${sensor.icon}"></i>
+                            </div>
+                            <span class="stat-trend ${sensor.status === 'good' ? 'trend-up' : sensor.status === 'warning' ? 'trend-down' : ''}">
+                                ${sensor.status.toUpperCase()}
+                            </span>
+                        </div>
+                        <h3>${sensor.parameter}</h3>
+                        <div class="sensor-value">${sensor.value} ${sensor.unit}</div>
+                        <div class="sensor-progress">
+                            <div class="sensor-progress-bar" style="width: ${progressWidth}%"></div>
+                        </div>
+                        <div class="sensor-status">
+                            <span class="status-dot status-${sensor.status}"></span>
+                            ${getStatusText(sensor.status)}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ==================== ANALYTICS ====================
+        function loadAnalytics() {
+            // Analytics is already loaded in HTML
+        }
+
+        function setTimeFilter(period) {
+            currentTimeFilter = period;
+            document.querySelectorAll('.time-filter').forEach(filter => {
+                filter.classList.remove('active');
+            });
+            event.target.classList.add('active');
+            showNotification("Time Filter Applied", `Showing analytics for ${period} period.`, "info");
+        }
+
+        // ==================== SENSOR READINGS ====================
+        function loadAllSensors() {
+            const fullSensorGrid = document.getElementById('full-sensor-grid');
+            if (!fullSensorGrid) return;
+            
+            fullSensorGrid.innerHTML = '';
+            
+            sensors.forEach(sensor => {
+                const percentage = ((sensor.value - sensor.min) / (sensor.max - sensor.min)) * 100;
+                const progressWidth = Math.min(100, Math.max(0, percentage));
+                
+                fullSensorGrid.innerHTML += `
+                    <div class="sensor-card">
+                        <div class="sensor-header">
+                            <div class="sensor-icon">
+                                <i class="fas ${sensor.icon}"></i>
+                            </div>
+                            <span class="stat-trend ${sensor.status === 'good' ? 'trend-up' : sensor.status === 'warning' ? 'trend-down' : ''}">
+                                ${sensor.status.toUpperCase()}
+                            </span>
+                        </div>
+                        <h3>${sensor.parameter}</h3>
+                        <div class="sensor-value">${sensor.value} ${sensor.unit}</div>
+                        <div class="sensor-progress">
+                            <div class="sensor-progress-bar" style="width: ${progressWidth}%"></div>
+                        </div>
+                        <div class="sensor-status">
+                            <span class="status-dot status-${sensor.status}"></span>
+                            ${getStatusText(sensor.status)} • ID: ${sensor.id}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        // ==================== GRID CONTROLS ====================
+        function loadGridControls() {
+            const gridControls = document.getElementById('grid-controls');
+            if (!gridControls) return;
+            
+            gridControls.innerHTML = '';
+            
+            gridSystems.forEach(system => {
+                gridControls.innerHTML += `
+                    <div class="grid-control-item">
+                        <div class="grid-control-info">
+                            <div class="grid-control-icon">
+                                <i class="fas ${system.icon}"></i>
+                            </div>
+                            <div>
+                                <div style="font-weight: 700; color: var(--dark);">${system.name}</div>
+                                <div style="color: #7f8c8d; font-size: 0.9rem;">Status: ${system.active ? 'Active' : 'Inactive'}</div>
+                            </div>
+                        </div>
+                        <label class="toggle-label">
+                            <div class="toggle-switch">
+                                <input type="checkbox" ${system.active ? 'checked' : ''} onchange="toggleSystem('${system.id}')">
+                                <span class="toggle-slider"></span>
+                            </div>
+                            ${system.active ? 'ON' : 'OFF'}
+                        </label>
+                    </div>
+                `;
+            });
+        }
+
+        function toggleSystem(systemId) {
+            const system = gridSystems.find(s => s.id === systemId);
+            if (system) {
+                system.active = !system.active;
+                showNotification(
+                    system.active ? "System Activated" : "System Deactivated",
+                    `${system.name} is now ${system.active ? 'active' : 'inactive'}.`,
+                    "info"
+                );
+            }
+        }
+
+        function activateAllSystems() {
+            gridSystems.forEach(system => system.active = true);
+            loadGridControls();
+            showNotification("All Systems Activated", "All grid systems are now active.", "success");
+        }
+
+        function deactivateAllSystems() {
+            gridSystems.forEach(system => system.active = false);
+            loadGridControls();
+            showNotification("All Systems Deactivated", "All grid systems are now inactive.", "info");
+        }
+
+        function optimizeGrid() {
+            gridSystems.forEach(system => {
+                if (system.name.includes("Solar") || system.name.includes("Wind") || system.name.includes("Battery")) {
+                    system.active = true;
+                } else if (system.name.includes("Backup") || system.name.includes("Water")) {
+                    system.active = false;
+                }
+            });
+            loadGridControls();
+            showNotification("Grid Optimized", "AI has optimized grid systems for maximum efficiency.", "success");
+        }
+
+        function saveGridConfig() {
+            showNotification("Configuration Saved", "Grid control settings have been saved.", "success");
+        }
+
+        // ==================== AI CHATBOT ====================
+        function initializeChatbot() {
+            // Initialize chat input
+            const chatInput = document.getElementById('chat-input');
+            chatInput.addEventListener('keypress', function(e) {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            });
+        }
+
+        function initializeChatbotUI() {
+            const chatMessages = document.getElementById('chat-messages');
+            // Add welcome message if empty
+            if (chatMessages.children.length === 0) {
+                addChatMessage("Hello! I'm your AI energy assistant. How can I help you optimize your energy consumption today?", 'bot');
+            }
+            document.getElementById('chat-input').focus();
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // Add user message
+            addChatMessage(message, 'user');
+            input.value = '';
+            
+            // Show typing indicator
+            showTypingIndicator();
+            
+            // Generate AI response after delay
+            setTimeout(() => {
+                removeTypingIndicator();
+                const response = generateAIResponse(message);
+                addChatMessage(response, 'bot');
+                scrollChatToBottom();
+            }, 1000);
+        }
+
+        function askQuickQuestion(question) {
+            document.getElementById('chat-input').value = question;
+            sendMessage();
+        }
+
+        function addChatMessage(content, sender) {
+            const chatMessages = document.getElementById('chat-messages');
+            const messageDiv = document.createElement('div');
+            messageDiv.className = `message ${sender}`;
+            
+            const avatar = sender === 'bot' ? 
+                '<i class="fas fa-robot"></i>' : 
+                '<i class="fas fa-user"></i>';
+            
+            messageDiv.innerHTML = `
+                <div class="message-avatar">
+                    ${avatar}
+                </div>
+                <div class="message-content">
+                    ${content}
+                </div>
+            `;
+            
+            chatMessages.appendChild(messageDiv);
+            scrollChatToBottom();
+        }
+
+        function showTypingIndicator() {
+            const chatMessages = document.getElementById('chat-messages');
+            const typingDiv = document.createElement('div');
+            typingDiv.className = 'message bot';
+            typingDiv.id = 'typing-indicator';
+            typingDiv.innerHTML = `
+                <div class="message-avatar">
+                    <i class="fas fa-robot"></i>
+                </div>
+                <div class="message-content">
+                    <div style="display: flex; align-items: center; gap: 5px;">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                </div>
+            `;
+            chatMessages.appendChild(typingDiv);
+            scrollChatToBottom();
+            
+            // Add typing dots animation
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes typing {
+                    0%, 60%, 100% { transform: translateY(0); }
+                    30% { transform: translateY(-5px); }
+                }
+                .typing-dot {
+                    width: 8px;
+                    height: 8px;
+                    background: var(--primary);
+                    border-radius: 50%;
+                    animation: typing 1.4s infinite ease-in-out;
+                }
+                .typing-dot:nth-child(1) { animation-delay: -0.32s; }
+                .typing-dot:nth-child(2) { animation-delay: -0.16s; }
+            `;
+            document.head.appendChild(style);
+        }
+
+        function removeTypingIndicator() {
+            const typing = document.getElementById('typing-indicator');
+            if (typing) typing.remove();
+        }
+
+        function clearChat() {
+            document.getElementById('chat-messages').innerHTML = '';
+            addChatMessage("Chat cleared. How can I help you with energy management today?", 'bot');
+        }
+
+        function scrollChatToBottom() {
+            const chatMessages = document.getElementById('chat-messages');
+            chatMessages.scrollTop = chatMessages.scrollHeight;
+        }
+
+        function generateAIResponse(message) {
+            const lowerMessage = message.toLowerCase();
+            
+            // Check for greetings
+            if (aiKnowledge.greetings.some(g => lowerMessage.includes(g))) {
+                return `Hello ${currentUser?.name || 'there'}! I'm your AI energy assistant. How can I help you optimize your energy consumption today?`;
+            }
+            
+            // Check for solar questions
+            if (lowerMessage.includes('solar') || lowerMessage.includes('panel') || lowerMessage.includes('sun')) {
+                const tip = aiKnowledge.solarTips[Math.floor(Math.random() * aiKnowledge.solarTips.length)];
+                return `For solar optimization: ${tip}`;
+            }
+            
+            // Check for energy saving
+            if (lowerMessage.includes('energy') || lowerMessage.includes('save') || lowerMessage.includes('efficiency')) {
+                const tip = aiKnowledge.energySaving[Math.floor(Math.random() * aiKnowledge.energySaving.length)];
+                return `Energy saving tip: ${tip}`;
+            }
+            
+            // Check for carbon questions
+            if (lowerMessage.includes('carbon') || lowerMessage.includes('co2') || lowerMessage.includes('footprint')) {
+                const tip = aiKnowledge.carbonReduction[Math.floor(Math.random() * aiKnowledge.carbonReduction.length)];
+                return `Carbon reduction tip: ${tip}`;
+            }
+            
+            // Check for battery questions
+            if (lowerMessage.includes('battery') || lowerMessage.includes('charge') || lowerMessage.includes('storage')) {
+                const tip = aiKnowledge.batteryTips[Math.floor(Math.random() * aiKnowledge.batteryTips.length)];
+                return `Battery advice: ${tip}`;
+            }
+            
+            // Check for sensor questions
+            if (lowerMessage.includes('sensor') || lowerMessage.includes('reading') || lowerMessage.includes('data')) {
+                const randomSensor = sensors[Math.floor(Math.random() * sensors.length)];
+                return `Current ${randomSensor.parameter}: ${randomSensor.value} ${randomSensor.unit}. Status: ${randomSensor.status}.`;
+            }
+            
+            // Default response
+            return "I understand you're asking about energy management. Could you be more specific? For example, ask about solar optimization, energy saving tips, or battery management.";
+        }
+
+        // ==================== PROFILE ====================
+        function loadProfile() {
+            const profileContent = document.getElementById('profile-content');
+            if (!profileContent) return;
+            
+            profileContent.innerHTML = `
+                <div style="background: white; border-radius: 15px; padding: 2rem; border: 3px solid #ecf0f1;">
+                    <div style="display: flex; align-items: center; gap: 2rem; margin-bottom: 2rem;">
+                        <div class="user-avatar" style="width: 100px; height: 100px; font-size: 2.5rem;">
+                            ${currentUser?.avatar || 'U'}
+                        </div>
+                        <div>
+                            <h3 style="color: var(--dark); margin-bottom: 0.5rem;">${currentUser?.name || 'User'}</h3>
+                            <p style="color: #7f8c8d; margin-bottom: 0.5rem;">${currentUser?.role || 'User'}</p>
+                            <p style="color: var(--primary); font-weight: 600;">${currentUser?.email || 'user@greengrid.ai'}</p>
+                        </div>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.5rem; margin-bottom: 2rem;">
+                        <div style="text-align: center; padding: 1.5rem; background: #e8f6f3; border-radius: 10px;">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--dark);">156</div>
+                            <div style="color: #7f8c8d;">Sessions</div>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: #e8f6f3; border-radius: 10px;">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--dark);">42</div>
+                            <div style="color: #7f8c8d;">Actions</div>
+                        </div>
+                        <div style="text-align: center; padding: 1.5rem; background: #e8f6f3; border-radius: 10px;">
+                            <div style="font-size: 2rem; font-weight: 700; color: var(--dark);">99.8%</div>
+                            <div style="color: #7f8c8d;">Uptime</div>
+                        </div>
+                    </div>
+                    
+                    <div style="margin-top: 2rem;">
+                        <h4 style="color: var(--dark); margin-bottom: 1rem; display: flex; align-items: center; gap: 10px;">
+                            <i class="fas fa-cog"></i> Settings
+                        </h4>
+                        <div style="display: grid; gap: 1rem;">
+                            <div>
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark);">Theme Preference</label>
+                                <select class="form-input" style="width: 100%;">
+                                    <option>Green Theme (Default)</option>
+                                    <option>Dark Mode</option>
+                                    <option>Light Mode</option>
+                                </select>
+                            </div>
+                            <div>
+                                <label style="display: block; margin-bottom: 0.5rem; font-weight: 600; color: var(--dark);">Notifications</label>
+                                <select class="form-input" style="width: 100%;">
+                                    <option>All Notifications</option>
+                                    <option selected>Important Only</option>
+                                    <option>Disabled</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="action-btn" style="margin-top: 1.5rem; width: 100%;" onclick="saveProfile()">
+                            <i class="fas fa-save"></i> Save Settings
+                        </button>
+                    </div>
+                </div>
+            `;
+        }
+
+        // ==================== UTILITY FUNCTIONS ====================
+        function getStatusText(status) {
+            switch(status) {
+                case 'good': return 'Optimal';
+                case 'warning': return 'Needs Attention';
+                case 'critical': return 'Critical';
+                default: return 'Normal';
+            }
+        }
+
+        function refreshReadings() {
+            sensors.forEach(sensor => {
+                const variation = (Math.random() - 0.5) * (sensor.max - sensor.min) * 0.1;
+                sensor.value = Math.max(sensor.min, Math.min(sensor.max, sensor.value + variation));
+                sensor.value = parseFloat(sensor.value.toFixed(2));
+                
+                if (Math.random() > 0.9) {
+                    sensor.status = Math.random() > 0.7 ? 'warning' : 'good';
+                }
+            });
+            
+            loadDashboard();
+            loadAllSensors();
+            showNotification("Data Refreshed", "All sensor readings updated.", "success");
+        }
+
+        function runAIAnalysis() {
+            showNotification("AI Analysis Started", "Processing energy patterns...", "info");
+            setTimeout(() => {
+                showNotification("Analysis Complete", "Recommendations: 1) Clean solar panels 2) Shift 15% load 3) Adjust HVAC schedule", "success");
+            }, 2000);
+        }
+
+        function generateReport() {
+            showNotification("Report Generation", "Creating comprehensive energy report...", "info");
+            setTimeout(() => {
+                showNotification("Report Ready", "Energy report generated with AI insights. Download available.", "success");
+            }, 2500);
+        }
+
+        function toggleEcoMode() {
+            const hvac = gridSystems.find(s => s.name === "HVAC System");
+            if (hvac) {
+                hvac.active = !hvac.active;
+                loadGridControls();
+                showNotification(
+                    "Eco Mode " + (hvac.active ? "Enabled" : "Disabled"),
+                    "HVAC system optimized for energy efficiency.",
+                    "info"
+                );
+            }
+        }
+
+        function refreshData() {
+            refreshReadings();
+        }
+
+        function exportAnalytics() {
+            showNotification("Export Started", "Preparing analytics data for download...", "info");
+            setTimeout(() => {
+                showNotification("Export Complete", "Analytics data exported successfully.", "success");
+            }, 1500);
+        }
+
+        function runPredictiveAnalysis() {
+            showNotification("Predictive Analysis", "Running machine learning models for future predictions...", "info");
+            setTimeout(() => {
+                showNotification("Predictions Ready", "Next 24h forecast: 15% higher solar output, stable wind patterns.", "success");
+            }, 3000);
+        }
+
+        function comparePeriods() {
+            showNotification("Period Comparison", "Comparing energy consumption across selected periods...", "info");
+            setTimeout(() => {
+                showNotification("Comparison Complete", "Weekend consumption 18% higher than weekdays. Peak hours identified.", "success");
+            }, 2000);
+        }
+
+        function exportSensorData() {
+            showNotification("Data Export", "Exporting sensor readings to CSV format...", "info");
+            setTimeout(() => {
+                showNotification("Export Complete", "20 sensor readings exported successfully.", "success");
+            }, 2000);
+        }
+
+        function setSensorAlerts() {
+            showNotification("Alert Configuration", "Configure thresholds for sensor notifications.", "info");
+        }
+
+        function saveProfile() {
+            showNotification("Settings Saved", "Profile preferences updated successfully.", "success");
+        }
+
+        // ==================== NOTIFICATION SYSTEM ====================
+        function showNotification(title, message, type = "info") {
+            const notification = document.getElementById('notification');
+            const icon = type === "error" ? "fa-exclamation-circle" : 
+                         type === "success" ? "fa-check-circle" : 
+                         "fa-info-circle";
+            
+            document.getElementById('notification-title').textContent = title;
+            document.getElementById('notification-message').textContent = message;
+            notification.querySelector('i').className = `fas ${icon}`;
+            
+            const colors = {
+                info: "--primary",
+                success: "--success",
+                error: "--error",
+                warning: "--warning"
+            };
+            notification.style.borderLeftColor = `var(${colors[type]})`;
+            
+            notification.classList.remove('hidden');
+            
+            setTimeout(() => {
+                hideNotification();
+            }, 5000);
+        }
+
+        function hideNotification() {
+            document.getElementById('notification').classList.add('hidden');
+        }
+
+        // ==================== LIVE UPDATES ====================
+        setInterval(() => {
+            if (currentUser) {
+                const randomIndex = Math.floor(Math.random() * sensors.length);
+                const sensor = sensors[randomIndex];
+                
+                const variation = (Math.random() - 0.5) * (sensor.max - sensor.min) * 0.05;
+                sensor.value = Math.max(sensor.min, Math.min(sensor.max, sensor.value + variation));
+                sensor.value = parseFloat(sensor.value.toFixed(2));
+                
+                if (document.getElementById('dashboard-page').classList.contains('active')) {
+                    loadDashboard();
+                }
+                if (document.getElementById('readings-page').classList.contains('active')) {
+                    loadAllSensors();
+                }
+            }
+        }, 10000);
+    </script>
+</body>
+</html>
